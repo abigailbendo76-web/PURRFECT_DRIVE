@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservations Table with Status Dropdown</title>
+    <style>
+        /* CONTAINER & TABLE STYLES (Mula sa iyong larawan) */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333; /* Dark background ng outer container */
+            padding: 20px;
+        }
+
+        .reservations-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .reservation-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .reservation-table th,
+        .reservation-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        .reservation-table th {
+            background-color: #f5f5f5;
+            color: #333;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        /* 1. STATUS DROPDOWN STYLES */
+        .status-dropdown-container {
+            position: relative;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        /* Status Button (Default style: PAID/Green) */
+        .status-button {
+            background-color: #5cb85c; /* Default Green color */
+            color: white;
+            padding: 6px 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            min-width: 80px; /* Para pantay ang lapad */
+        }
+
+        /* Dropdown Content (Menu) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #ffffff;
+            min-width: 120px;
+            box-shadow: 0px 4px 8px 0px rgba(0,0,0,0.2);
+            z-index: 10; /* Tiyakin na nasa ibabaw ng table */
+            border-radius: 4px;
+            left: 0;
+            margin-top: 5px;
+        }
+
+        /* Ipakita ang dropdown kapag naka-open */
+        .status-dropdown-container.open .dropdown-content {
+            display: block;
+        }
+
+        /* Style ng bawat option */
+        .dropdown-option {
+            color: #333;
+            padding: 8px 10px;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+        }
+
+        .dropdown-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Option Text Colors */
+        .status-paid-text { color: #5cb85c; }
+        .status-pending-text { color: #f0ad4e; }
+        .status-cancelled-text { color: #d9534f; }
+        
+    </style>
+</head>
+<body>
+
+<div class="reservations-container">
+    <h2>Reservations</h2>
+
+    <table class="reservation-table">
+        <thead>
+            <tr>
+                <th>TRANS.ID</th>
+                <th>CUSTOMER</th>
+                <th>CAR RENTED</th>
+                <th>DATE RANGE</th>
+                <th>TOTAL AMOUNT</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#PD7421</td>
+                <td>Juan Dela Cruz</td>
+                <td>Toyota Vios</td>
+                <td>Oct 25, 2025 - Oct 28, 2025 (3 days)</td>
+                <td>₱15,000</td>
+                
+                <td>
+                    <div class="status-dropdown-container" id="statusContainer_PD7421">
+                        <button class="status-button" 
+                                id="statusBtn_PD7421"
+                                onclick="toggleDropdown('statusContainer_PD7421')">
+                            PAID
+                        </button>
+                        
+                        <div class="dropdown-content" id="dropdownMenu_PD7421">
+                            <a class="dropdown-option status-paid-text" 
+                               onclick="changeStatus('PD7421', 'Paid', '#5cb85c')">Paid</a>
+                            <a class="dropdown-option status-pending-text" 
+                               onclick="changeStatus('PD7421', 'Pending', '#f0ad4e')">Pending</a>
+                            <a class="dropdown-option status-cancelled-text" 
+                               onclick="changeStatus('PD7421', 'Cancelled', '#d9534f')">Cancelled</a>
+                        </div>
+                    </div>
+                </td>
+                
+            </tr>
+            </tbody>
+    </table>
+</div>
+
+<script>
+    // 2. JAVASCRIPT FUNCTIONS
+    
+    // Para lang sa isang row ang code na ito. Kung marami ang row, kailangan mo ng loop sa server-side code.
+    
+    // Function para ipakita/itago ang dropdown
+    function toggleDropdown(containerId) {
+        const container = document.getElementById(containerId);
+        // I-toggle ang 'open' class
+        container.classList.toggle('open');
+    }
+
+    // Function para baguhin ang status
+    function changeStatus(transId, newStatus, newColor) {
+        const containerId = 'statusContainer_' + transId;
+        const buttonId = 'statusBtn_' + transId;
+        
+        const statusButton = document.getElementById(buttonId);
+        const container = document.getElementById(containerId);
+        
+        // 1. Baguhin ang text at kulay ng button
+        statusButton.textContent = newStatus.toUpperCase();
+        statusButton.style.backgroundColor = newColor;
+        
+        // 2. Itago ang dropdown
+        container.classList.remove('open');
+        
+        // 3. Opsyonal: Dito mo ilalagay ang AJAX call para i-update ang database
+        console.log("Trans.ID " + transId + ": Status updated to " + newStatus);
+    }
+
+    // Itago ang dropdown kapag nag-click sa labas ng button
+    document.addEventListener('click', function(event) {
+        // Hanapin ang lahat ng dropdown containers
+        document.querySelectorAll('.status-dropdown-container').forEach(container => {
+            // Kung ang click ay HINDI nasa loob ng container, itago ang dropdown
+            if (!container.contains(event.target) && container.classList.contains('open')) {
+                container.classList.remove('open');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

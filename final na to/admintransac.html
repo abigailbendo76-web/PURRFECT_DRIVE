@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - PurrFect Drive</title>
+  <link rel="stylesheet" href="style_admintransac.css">
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin.html">Dashboard</a>
+    <a href="adminmanagevehi.html">Manage Vehicles</a>
+    <a href="adminreservation.html">Manage Reservations</a>
+    <a href="adminpayment.html">Payments</a>
+    <a href="admintransac.html">Transactions</a>
+    <a href="adminmanageuser.html">Manage Users</a>
+    <a href="#">Reports</a>
+    <a href="login.html">Logout</a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <div class="main">
+    <div id="dashboard" class="card">
+      <h3>Dashboard</h3>
+      <p>Welcome, Admin! Manage rentals, cars, and users here.</p>
+    
+    </div>
+
+    <div id="reservations" class="card">
+        
+      <h3>Reservations</h3>
+      <table class="reservation-table">
+        <thead>
+            <tr>
+                <th>TRANS.ID</th>
+                <th>CUSTOMER</th>
+                <th>CAR RENTED</th>
+                <th>DATE RANGE</th>
+                <th>TOTAL AMOUNT</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#PD7421</td>
+                <td>Juan Dela Cruz</td>
+                <td>Toyota Vios</td>
+                <td>Oct 25, 2025 - Oct 28, 2025 (3 days)</td>
+                <td>₱15,000</td>
+                
+                <td>
+                    <div class="status-dropdown-container" id="statusContainer_PD7421">
+                        <button class="status-button" 
+                                id="statusBtn_PD7421"
+                                onclick="toggleDropdown('statusContainer_PD7421')">
+                            PAID
+                        </button>
+                        
+                        <div class="dropdown-content" id="dropdownMenu_PD7421">
+                            <a class="dropdown-option status-paid-text" 
+                               onclick="changeStatus('PD7421', 'Paid', '#5cb85c')">Paid</a>
+                            <a class="dropdown-option status-pending-text" 
+                               onclick="changeStatus('PD7421', 'Pending', '#f0ad4e')">Pending</a>
+                            <a class="dropdown-option status-cancelled-text" 
+                               onclick="changeStatus('PD7421', 'Cancelled', '#d9534f')">Cancelled</a>
+                        </div>
+                    </div>
+                </td>
+                
+            </tr>
+            </tbody>
+    </table>
+    <table class="reservation-table">
+        <thead>
+            <tr>
+                <th>TRANS.ID</th>
+                <th>CUSTOMER</th>
+                <th>CAR RENTED</th>
+                <th>DATE RANGE</th>
+                <th>TOTAL AMOUNT</th>
+                <th>STATUS</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>#PD7421</td>
+                <td>Juan Dela Cruz</td>
+                <td>Toyota Vios</td>
+                <td>Oct 25, 2025 - Oct 28, 2025 (3 days)</td>
+                <td>₱15,000</td>
+                
+                <td>
+                    <div class="status-dropdown-container" id="statusContainer_PD7421">
+                        <button class="status-button" 
+                                id="statusBtn_PD7421"
+                                onclick="toggleDropdown('statusContainer_PD7421')">
+                            PAID
+                        </button>
+                        
+                        <div class="dropdown-content" id="dropdownMenu_PD7421">
+                            <a class="dropdown-option status-paid-text" 
+                               onclick="changeStatus('PD7421', 'Paid', '#5cb85c')">Paid</a>
+                            <a class="dropdown-option status-pending-text" 
+                               onclick="changeStatus('PD7421', 'Pending', '#f0ad4e')">Pending</a>
+                            <a class="dropdown-option status-cancelled-text" 
+                               onclick="changeStatus('PD7421', 'Cancelled', '#d9534f')">Cancelled</a>
+                        </div>
+                    </div>
+                </td>
+                
+            </tr>
+            </tbody>
+    </table>
+    
+</div>
+  
+</div>
+  
+<script src="script_admintransac.js"></script>
+</body>
+</html>

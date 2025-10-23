@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Rental Agreement Form</title>
+</head>
+<body>
+
+  <h2>Car Rental Company, Inc</h2>
+  <p>
+    Street Address, City, State, Zip Code<br>
+    Phone Number, Fax Number<br>
+    Website, Email
+  </p>
+
+  <hr>
+
+  <h3>Car Rental Agent</h3>
+  <p>
+    First Name, Last Name<br>
+    Phone Number, Email Address<br>
+    OPEN DAILY 7am to 7pm
+  </p>
+
+  <h3>CAR DETAILS</h3>
+  <form>
+    VIN: <input type="text" name="vin"> 
+    Car Registration #: <input type="text" name="regno"><br><br>
+    Class: <input type="text" name="class"> 
+    Color: <input type="text" name="color"><br><br>
+    Make/Model: <input type="text" name="model"><br><br>
+
+    <h3>RENTAL AGREEMENT</h3>
+    Invoice #: <input type="text" name="invoice"> 
+    Reservation #: <input type="text" name="reservation"><br><br>
+    Car rented on: <input type="date" name="renton"> 
+    Car will be returned: <input type="date" name="return"><br><br>
+    Miles out: <input type="number" name="milesout"> 
+    Miles in: <input type="number" name="milesin"><br><br>
+    Pick-up Date/Time: <input type="datetime-local" name="pickup"> 
+    Drop-off Date/Time: <input type="datetime-local" name="dropoff"><br><br>
+
+    <h3>RENTER'S DETAILS</h3>
+    Company: <input type="text" name="company"><br><br>
+    First Name: <input type="text" name="fname"> 
+    Last Name: <input type="text" name="lname"><br><br>
+    Home Address: <input type="text" name="address"><br><br>
+    Home Phone: <input type="text" name="homephone"> 
+    Cell Phone: <input type="text" name="cellphone"><br><br>
+    Local Address: <input type="text" name="localaddress"><br><br>
+
+    <h3>CHARGES</h3>
+    Total Days: <input type="number" name="days"> 
+    USD Rate: <input type="number" name="rate"> 
+    Total: <input type="number" name="total"><br><br>
+    Extra Miles: <input type="number" name="miles"> 
+    Extra Hours: <input type="number" name="hours"><br><br>
+    Misc Charges: <input type="number" name="misc"> 
+    Taxes: <input type="number" name="tax"><br><br>
+    Total Due: <input type="number" name="due"><br><br>
+    Amount Paid: <input type="number" name="paid"> 
+    Balance: <input type="number" name="balance"><br><br>
+    Deposit Type: <input type="text" name="deposit"><br><br>
+
+    <h3>INSURANCE</h3>
+    Insurance Company: <input type="text" name="inscomp"><br><br>
+    Policy Number: <input type="text" name="policy"><br><br>
+    Expiration Date: <input type="date" name="expdate"><br><br>
+    Passport/ID #: <input type="text" name="passport"><br><br>
+
+    <h3>FUEL LEVEL</h3>
+    Fuel Level Out: 
+    <label><input type="radio" name="fuelout" value="E"> E</label>
+    <label><input type="radio" name="fuelout" value="1/4"> 1/4</label>
+    <label><input type="radio" name="fuelout" value="1/2"> 1/2</label>
+    <label><input type="radio" name="fuelout" value="3/4"> 3/4</label>
+    <label><input type="radio" name="fuelout" value="F"> F</label>
+    <br><br>
+    Fuel Level In: 
+    <label><input type="radio" name="fuelin" value="E"> E</label>
+    <label><input type="radio" name="fuelin" value="1/4"> 1/4</label>
+    <label><input type="radio" name="fuelin" value="1/2"> 1/2</label>
+    <label><input type="radio" name="fuelin" value="3/4"> 3/4</label>
+    <label><input type="radio" name="fuelin" value="F"> F</label>
+    <br><br>
+
+    <h3>MAIN DRIVER DETAILS</h3>
+    Full Name: <input type="text" name="drivername"><br><br>
+    Driving License #: <input type="text" name="license"><br><br>
+    Expiration Date: <input type="date" name="licenseexp"><br><br>
+
+    <h3>ADDITIONAL DRIVER</h3>
+    Full Name: <input type="text" name="adddriver"><br><br>
+    Driving License #: <input type="text" name="addlicense"><br><br>
+    Expiration Date: <input type="date" name="addlicenseexp"><br><br>
+
+    <p><strong>In Case of Accident Call 911</strong></p>
+
+    <input type="submit" value="Submit">
+
+  </form>
+
+</body>
+</html>

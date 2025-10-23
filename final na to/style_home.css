@@ -1,0 +1,247 @@
+body {
+  font-family: 'Times New Roman', Times, serif;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  background: linear-gradient(135deg, #00043a 0px, #05005f 250px, #00043a 500px);
+  color: #555;
+  overflow-x: hidden;
+  max-width: 1440px;
+}
+.container{
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  margin: 0 auto;
+}
+.sidebar {
+  width: 230px;
+  background: linear-gradient(135deg, #00043a 0px, #05005f 250px, #00043a 500px);
+  border-right: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 15px;
+  transition: transform 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 1000;
+}
+.sidebar-logo {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.sidebar-logo img {
+  width: 120px;
+  display: block;
+  margin: 0 auto 10px;
+}
+.sidebar-logo h2 {
+  font-size: 18px;
+  color: #ffffff;
+  margin: 0;
+}
+.sidebar-menu {
+  width: 100%;
+}
+.sidebar-menu a {
+  display: block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 15px;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 0.3s;
+}
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background: #e0e0e0;
+  color: #000;
+  font-weight: bold;
+  
+}
+.navbar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+  margin-left: 250px; 
+}
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toggle-btn {
+  background: #ddd;
+  border: none;
+  font-size: 18px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.navbar-logo {
+  width: 40px;
+  height: 40px;
+}
+.navbar-links a {
+  text-decoration: none;
+  margin-left: 12px;
+  font-size: 15px;
+  color: #555;
+  padding: 5px 8px;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+.navbar-links a:hover,
+.navbar-links a.active-link {
+  background: #f0f0f0;
+  color: #000;
+}
+.navbar-links .login-btn {
+  border: 1px solid #aaa;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: none;
+}
+.content {
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.page-title {
+  font-size: 22px;
+  color: #333;
+}
+.page-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.5s ease;
+}
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.card h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+  color: #333;
+}
+.card p {
+  font-size: 14px;
+  color: #666;
+}
+.card .price {
+  display: block;
+  margin-top: 8px;
+  font-weight: bold;
+  color: #333;
+}
+.card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  
+}
+.cardbackground img {
+  width: 100%;
+  max-height: 500px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.sidebar.active {
+  transform: translateX(-230px);
+}
+.sidebar.active + .navbar-content {
+  margin-left: 20px; 
+}
+
+
+    .car-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .car-card .info {
+      padding: 15px;
+    }
+
+    .car-card h3 {
+      font-size: 18px;
+      margin: 0 0 5px;
+      color: #333;
+    }
+
+    .car-card p {
+      font-size: 14px;
+      color: #666;
+      margin: 0 0 10px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    .features div {
+      text-align: center;
+    }
+
+    .book-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: center;
+      background: #ffffff;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-radius: 0 0 10px 10px;
+      text-decoration: none;
+      
+    }
+
+    .book-btn:hover {
+      background: #ffffff;
+    }
+
+    

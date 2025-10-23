@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - PurrFect Drive</title>
+  <link rel="stylesheet" href="style_admin.css">
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin.html">Dashboard</a>
+    <a href="adminmanagevehi.html">Manage Vehicles</a>
+    <a href="adminreservation.html">Manage Reservations</a>
+    <a href="adminpayment.html">Payments</a>
+    <a href="admintransac.html">Transactions</a>
+    <a href="adminmanageuser.html">Manage Users</a>
+    <a href="#">Reports</a>
+    <a href="login.html">Logout</a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <div class="main">
+    <div id="dashboard" class="card">
+      <h3>Dashboard</h3>
+      <p>Welcome, Admin! Manage rentals, cars, and users here.</p>
+    
+    </div>
+
+    <div id="reservations" class="card">
+      <h3>Reservations</h3>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Car</th>
+          <th>Days</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>Maria Clara </td>
+          <td>Toyota Innova</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1002</td>
+          <td>Rizz Ann</td>
+          <td>Toyota Corolla</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1003</td>
+          <td>Maria Luna</td>
+          <td>Kia Sportage</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1004</td>
+          <td>Jhon Clint</td>
+          <td>Geely Coolray</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1005</td>
+          <td>Joshua Gacia</td>
+          <td>Mitsubishi Mirage G4</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button><a href="view1.html">view</a></button></td>
+        </tr>
+      </table>
+    </div>
+
+    <script src="script_admin.js"></script>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>

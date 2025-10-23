@@ -1,0 +1,83 @@
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      background: linear-gradient(135deg, #313131 0px, #525252 250px, #313131 500px);
+
+    }
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: linear-gradient(135deg, #313131 0px, #525252 250px, #313131 500px);
+      color: white;
+      padding-top: 20px;
+      position: fixed;
+    } 
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover {
+      background: #495057;
+    }
+
+    .main {
+      margin-left: 220px;
+      padding: 20px;
+      width: 100%;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 11, 69, 0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background: #f1f1f1;
+    }
+    button {
+      background: #ffc107;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #e0a800;
+    }
+    .edit {
+      background: #ffc107;
+    }
+    .delete {
+      background: #878a89;
+      color: white;
+    }
+    .save {
+      background: #28a745;
+      color: white;
+    }
+    

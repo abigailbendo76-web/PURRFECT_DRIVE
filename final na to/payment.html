@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PurrFect Drive</title>
+  <link rel="stylesheet" href="style_home.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="logooooo.png" alt="Logo">
+      <h2>PurrFect Drive</h2>
+    </div>
+    <nav class="sidebar-menu">
+      <a href="vehicles.html">Vehicles</a>
+      <a href="reservation.html">Reservation</a>
+      <a href="settings.html">Settings</a>
+      <a href="payment.html">Payment Details</a>
+      <a href="transaction.html">Transactions</a>
+      <a href="carreport.html">Car Report</a>
+      <a href="login.html">Logout</a>
+    </nav>
+  </aside>
+  <main class="navbar-content" id="mainContent">
+    <header class="navbar">
+      <div class="navbar-left">
+        <button id="toggleSidebar" class="toggle-btn">☰</button>
+        <img src="logo....png" alt="logo" class="navbar-logo">
+      </div>
+      <nav class="navbar-links">
+        <a href="home.html">Home</a>
+        <a href="#">Car Report</a>
+        <a href="login.html" class="login-btn">Logout</a>
+      </nav>
+    </header>
+    <section class="content">
+      <h1 class="page-title"></h1>
+      <p class="page-subtitle"></p>
+      <div class="cardbackground">
+        
+        <h2>Payment Page</h2>
+      <p><h4>Car: Toyota Vios <h4></p>
+      <p><h4>Price per Day: ₱5000 </h4></p>
+      <p><h4>Days: 3 <h4></h4></p>
+      <p><h4>Total: ₱15,000 <h4></h4></p>
+
+
+<h3>Select Payment Method</h3>
+
+
+  <h4>
+    <input type="radio" name="paymentMethod" value="card" checked> Credit/Debit Card
+ 
+    <input type="radio" name="paymentMethod" value="gcash"> GCash
+ 
+    <input type="radio" name="paymentMethod" value="paymaya"> PayMaya
+
+    <input type="radio" name="paymentMethod" value="bdo"> BDO Bank Transfer
+  </h4>
+
+
+  <div id="cardFields" class="payment-fields">
+    <p><input type="text" placeholder="Card Number"></p>
+    <p><input type="text" placeholder="Expiry Date (MM/YY)"></p>
+    <p><input type="text" placeholder="CVV"></p>
+  </div>
+
+
+  <div id="gcashFields" class="payment-fields" style="display:none;">
+    <p><input type="text" placeholder="GCash Mobile Number"></p>
+  </div>
+
+
+  <div id="paymayaFields" class="payment-fields" style="display:none;">
+    <p><input type="text" placeholder="PayMaya Mobile Number"></p>
+  </div>
+
+
+  <div id="bdoFields" class="payment-fields" style="display:none;">
+    <p><input type="text" placeholder="Account Number"></p>
+    <p><input type="text" placeholder="Account Name"></p>
+  </div>
+
+  
+  <br>
+  <button type="submit">Pay Now</button>
+</form>
+      
+      </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

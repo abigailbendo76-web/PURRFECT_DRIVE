@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - PurrFect Drive</title>
+  <link rel="stylesheet" href="style_admin.css">
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin.html">Dashboard</a>
+    <a href="adminmanagevehi.html">Manage Vehicles</a>
+    <a href="adminreservation.html">Manage Reservations</a>
+    <a href="adminpayment.html">Payments</a>
+    <a href="admintransac.html">Transactions</a>
+    <a href="adminmanageuser.html">Manage Users</a>
+    <a href="#">Reports</a>
+    <a href="login.html">Logout</a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <div class="main">
+    <div id="dashboard" class="card">
+      <h3>Dashboard</h3>
+      <p>Welcome, Admin! Manage rentals, cars, and users here.</p>
+
+      
+    <style>
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+        }
+        .top-metrics {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 200px;
+        }
+        .metric-card h3 {
+            margin: 0;
+            font-size: 1.5em;
+            color: #333;
+        }
+        .metric-card p {
+            margin: 0;
+            color: #666;
+        }
+        
+        .report-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+        .bar {
+            width: 30px;
+            background-color: #ddd;
+            margin: 0 5px;
+            position: relative;
+        }
+        .bar .value {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #333;
+            font-size: 0.8em;
+        }
+        .bar.sales {
+            background-color: goldenrod;
+        }
+        .bar.executive {
+            background-color: green;
+        }
+        .bar.recruitment {
+            background-color: blue;
+        }
+        .data-card-container {
+            display: flex;
+            justify-content: space-around;
+            width: 80%;
+            margin: 20px auto;
+        }
+        .data-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            width: 300px;
+        }
+        .data-value {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .data-label {
+            font-size: 1em;
+            color: #666;
+        }
+        .progress-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        .progress-bar-bg {
+            fill: none;
+            stroke: #ddd;
+            stroke-width: 10;
+        }
+        .progress-bar-fill {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: center;
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.8em;
+            color: #333;
+        }
+    </style>
+
+    <div class="dashboard-container">
+        <div class="top-metrics">
+            <div class="metric-card">
+                <h3>1,251</h3>
+                <p>Travelers</p>
+            </div>
+            <div class="metric-card">
+                <h3>2,870</h3>
+                <p>Bookings</p>
+            </div>
+            <div class="metric-card">
+                <h3>₱ 95,540</h3>
+                <p>Earning</p>
+            </div>
+        </div>
+
+        <div class="data-card-container">
+        <div class="data-card">
+            <div class="data-value">₱ 325,975</div>
+            <div class="data-label">Total Spend</div>
+            <div class="progress-container">
+                <svg class="progress-bar" width="80" height="80">
+                    <circle class="progress-bar-bg" cx="40" cy="40" r="35"></circle>
+                    <circle class="progress-bar-fill" cx="40" cy="40" r="35" style="stroke: green; stroke-dasharray: 219.911; stroke-dashoffset: 26.3893px;"></circle>
+                </svg>
+                <div class="progress-text">88%</div>
+            </div>
+        </div>
+        <div class="data-card">
+            <div class="data-value">₱ 3,02,754</div>
+            <div class="data-label">Total Spend</div>
+            <div class="progress-container">
+                <svg class="progress-bar" width="80" height="80">
+                    <circle class="progress-bar-bg" cx="40" cy="40" r="35"></circle>
+                    <circle class="progress-bar-fill" cx="40" cy="40" r="35" style="stroke: goldenrod; stroke-dasharray: 219.911; stroke-dashoffset: 90.1635px;"></circle>
+                </svg>
+                <div class="progress-text">59%</div>
+            </div>
+        </div>
+    </div>
+
+        <div class="report-section">
+          <h2>Today Report</h2>
+            <div class="report-header">
+                
+                <div class="legend">
+                    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+
+        #chartContainer {
+            width: 800px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="chartContainer">
+        <canvas id="myGroupedBarChart"></canvas>
+    </div>
+
+    <script>
+
+        const labels = ['Oct 22', 'Oct 23', 'Oct 24', 'Oct 25', 'Oct 26', 'Oct 27', 'Oct 28'];
+
+  
+        const dataset1_data = [7, 57, 70, 62, 79, 73, 50];  
+        const dataset2_data = [77, 64, 2, 85, 76, 55, 38];   
+        const dataset3_data = [42, 40, 67, 96, 91, 5, 72];  
+
+        const data = {
+            labels: labels,
+            datasets: [{
+ 
+                label: 'Sales',
+                data: dataset1_data,
+                backgroundColor: '#ffb3c1', 
+                borderColor: '#ffb3c1',
+                borderWidth: 1
+            }, {
+                
+                label: 'Executive',
+                data: dataset2_data,
+                backgroundColor: '#a0d2f5', 
+                borderColor: '#a0d2f5',
+                borderWidth: 1
+            }, {
+                
+                label: 'recruitment',
+                data: dataset3_data,
+                backgroundColor: '#4dcac8', 
+                borderColor: '#4dcac8',
+                borderWidth: 1
+            }]
+        };
+
+        const config = {
+            type: 'bar', 
+            data: data,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        grid: {
+                            display: false 
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        max: 100, 
+                        min: 0,   
+                        ticks: {
+                            stepSize: 10 
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'center',
+                        labels: {
+                            boxWidth: 20
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                }
+            }
+        };
+
+        
+        new Chart(
+            document.getElementById('myGroupedBarChart'),
+            config
+        );
+
+    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    </div>
+
+    <div id="vehicles" class="card">
+      <h3>Manage Vehicles</h3>
+      <button>Add Vehicle</button>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Price/Day</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>Toyota</td>
+          <td>Innova</td>
+          <td contenteditable="false">₱5000</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1002</td>
+          <td>Toyota</td>
+          <td>Corolla</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1003</td>
+          <td>Kia</td>
+          <td>Sportage</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1004</td>
+          <td>Geely</td>
+          <td>Coolray</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+        <tr>
+          <td>1005</td>
+          <td>Mitsubishi</td>
+          <td>Mirage G4</td>
+          <td contenteditable="false">₱5000</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            <button class="delete">Delete</button>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div id="reservations" class="card">
+      <h3>Reservations</h3>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Car</th>
+          <th>Days</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>Aaliyah </td>
+          <td>Toyota Innova</td>
+          <td>2</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1002</td>
+          <td>Alessandrea</td>
+          <td>Toyota Corolla</td>
+          <td>5</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1003</td>
+          <td>Abigail</td>
+          <td>Kia Sportage</td>
+          <td>2</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1004</td>
+          <td>John Cena</td>
+          <td>Geely Coolray</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button>View</button></td>
+        </tr>
+         <tr>
+          <td>1005</td>
+          <td>Katrin Bernardo</td>
+          <td>Mitsubishi Mirage G4</td>
+          <td>3</td>
+          <td>Confirmed</td>
+          <td><button><a href="view1.html">view</a></button></td>
+        </tr>
+      </table>
+    </div>
+
+    <div id="payments" class="card">
+      <h3>Payments</h3>
+      <table>
+        <tr>
+          <th>Transaction ID</th>
+          <th>Customer</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>TXN12345</td>
+          <td>Aaliyah</td>
+          <td>₱15,000</td>
+          <td>GCash</td>
+          <td>Paid</td>
+        </tr>
+        <tr>
+          <td>TXN12366</td>
+          <td>Alessandrea</td>
+          <td>₱15,000</td>
+          <td>GCash</td>
+          <td>Paid</td>
+        </tr>
+        <tr>
+          <td>TXN12377</td>
+          <td>Abigail</td>
+          <td>₱15,000</td>
+          <td>GCash</td>
+          <td>Paid</td>
+        </tr>
+        <tr>
+          <td>TXN12322</td>
+          <td>John Cena</td>
+          <td>₱15,000</td>
+          <td>GCash</td>
+          <td>Paid</td>
+        </tr>
+        <tr>
+          <td>TXN12399</td>
+          <td>Katrin Bernardo</td>
+          <td>₱15,000</td>
+          <td>GCash</td>
+          <td>Paid</td>
+        </tr>
+      </table>
+    </div>
+
+    <div id="transactions" class="card">
+      <h3>Transaction Logs</h3>
+      <p>List of all rental transactions.</p>
+      
+    </div>
+
+    <div id="users" class="card">
+      <h3>Manage Users</h3>
+      <table>
+        <tr>
+          <th>User ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>U001</td>
+          <td>Maria Clara</td>
+          <td>maria@gmail.com</td>
+          <td>Customer</td>
+          <td>
+            <button>Block</button>
+          </td>
+        </tr>
+        <td>U002</td>
+          <td>Rizz Ann</td>
+          <td>rizzann@gmail.com</td>
+          <td>Customer</td>
+          <td>
+            <button>Block</button>
+          </td>
+          </tr>
+          <tr>
+          <td>U003</td>
+          <td>Maria Luna</td>
+          <td>marialuna@gmail.com</td>
+          <td>Customer</td>
+          <td>
+            <button>Block</button>
+          </td>
+        </tr>
+        <tr>
+          <td>U004</td>
+          <td>Jhon Clint </td>
+          <td>jhonclint@gmail.com</td>
+          <td>Customer</td>
+          <td>
+            <button>Block</button>
+          </td>
+        </tr>
+        <tr>
+          <td>U005.</td>
+          <td>Joshua Gacia</td>
+          <td>joshuagarcia@gmail.com</td>
+          <td>Customer</td>
+          <td>
+            <button>Block</button>
+          </td>
+        </tr>
+      </table>
+      
+    </div>
+
+    <div id="reports" class="card">
+      <h3>Reports</h3>
+      <p>Generate rental and income reports here.</p>
+    </div>
+
+    <script src="script_admin.js"></script>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
+
+

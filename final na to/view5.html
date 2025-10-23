@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Status Dropdown</title>
+    <style>
+        /* CONTAINER STYLE */
+        .status-dropdown-container {
+            position: relative;
+            display: inline-block; /* Para mag-fit lang sa content */
+            font-family: Arial, sans-serif;
+        }
+
+        /* 1. BUTTON STYLE (Ang PAID box mismo) */
+        .status-button {
+            background-color: #5cb85c; /* Green color ng PAID */
+            color: white;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px; /* Rounded corners */
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Maliit na anino */
+            transition: background-color 0.3s;
+        }
+
+        .status-button:hover {
+            background-color: #4cae4c; /* Bahagyang mas dark na green */
+        }
+
+        /* 2. DROPDOWN MENU STYLE */
+        .dropdown-content {
+            display: none; /* ITO ANG SUSI: Nakatago sa simula */
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 150px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 6px;
+            top: 100%; /* Ilagay sa ilalim ng button */
+            left: 0;
+            margin-top: 5px; /* Konting espasyo */
+            overflow: hidden; /* Para maganda ang border-radius */
+        }
+
+        /* Pagpapakita ng dropdown */
+        .status-dropdown-container.open .dropdown-content {
+            display: block;
+        }
+
+        /* Style ng bawat option sa dropdown */
+        .dropdown-option {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-option:hover {
+            background-color: #e9e9e9;
+        }
+
+        /* Iba't ibang kulay para sa bawat status option (opsyonal, para mas malinaw) */
+        .status-paid { color: #5cb85c; font-weight: bold; }
+        .status-pending { color: #f0ad4e; font-weight: bold; } /* Orange/Yellow */
+        .status-cancelled { color: #d9534f; font-weight: bold; } /* Red */
+    </style>
+</head>
+<body>
+
+<div class="status-dropdown-container" id="statusContainer">
+    <button class="status-button" id="currentStatusBtn">PAID</button>
+    
+    <div class="dropdown-content" id="dropdownMenu">
+        <a class="dropdown-option status-paid" onclick="changeStatus('Paid', '#5cb85c')">Paid</a>
+        <a class="dropdown-option status-pending" onclick="changeStatus('Pending', '#f0ad4e')">Pending</a>
+        <a class="dropdown-option status-cancelled" onclick="changeStatus('Cancelled', '#d9534f')">Cancelled</a>
+    </div>
+</div>
+
+<script>
+    const container = document.getElementById('statusContainer');
+    const statusButton = document.getElementById('currentStatusBtn');
+
+
+    statusButton.addEventListener('click', function() {
+        container.classList.toggle('open');
+    });
+
+
+    function changeStatus(newStatus, newColor) {
+   
+        statusButton.textContent = newStatus.toUpperCase();
+        
+
+        statusButton.style.backgroundColor = newColor;
+        
+
+        container.classList.remove('open');
+        
+
+        console.log("Status changed to: " + newStatus); 
+    }
+
+
+    document.addEventListener('click', function(event) {
+        if (!container.contains(event.target)) {
+            container.classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>

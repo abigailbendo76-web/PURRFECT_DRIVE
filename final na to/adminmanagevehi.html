@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - PurrFect Drive</title>
+  <link rel="stylesheet" href="style_admin.css">
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="admin.html">Dashboard</a>
+    <a href="adminmanagevehi.html">Manage Vehicles</a>
+    <a href="adminreservation.html">Manage Reservations</a>
+    <a href="adminpayment.html">Payments</a>
+    <a href="admintransac.html">Transactions</a>
+    <a href="adminmanageuser.html">Manage Users</a>
+    <a href="#">Reports</a>
+    <a href="login.html">Logout</a>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <div class="main">
+    <div id="dashboard" class="card">
+      <h3>Dashboard</h3>
+      <p>Welcome, Admin! Manage rentals, cars, and users here.</p>
+
+    
+    </div>
+
+    <div id="vehicles" class="card">
+      <h3>Manage Vehicles</h3>
+      <button>Add Vehicle</button>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Price/Day</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td>1001</td>
+          <td>Toyota</td>
+          <td>Innova</td>
+          <td contenteditable="false">₱5000</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            
+          </td>
+        </tr>
+        <tr>
+          <td>1002</td>
+          <td>Toyota</td>
+          <td>Corolla</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            
+          </td>
+        </tr>
+        <tr>
+          <td>1003</td>
+          <td>Kia</td>
+          <td>Sportage</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            
+          </td>
+        </tr>
+        <tr>
+          <td>1004</td>
+          <td>Geely</td>
+          <td>Coolray</td>
+          <td contenteditable="false">₱5500</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            
+          </td>
+        </tr>
+        <tr>
+          <td>1005</td>
+          <td>Mitsubishi</td>
+          <td>Mirage G4</td>
+          <td contenteditable="false">₱5000</td>
+          <td>
+            <button class="edit" onclick="editRow(this)">Edit</button>
+            
+          </td>
+        </tr>
+      </table>
+    </div>
+    
+    <script src="script_admin.js"></script>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
